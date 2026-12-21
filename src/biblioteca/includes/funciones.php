@@ -1,18 +1,16 @@
 <?php
-// Escapa un valor para imprimirlo en HTML sin riesgo de XSS
 function e(mixed $valor): string
 {
     return htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8');
 }
 
-// Redirige a otra página y detiene el script
+
 function redirigir(string $destino): never
 {
     header("Location: $destino");
     exit;
 }
 
-// Devuelve el id que llega por $_GET o $_POST. Si no llega o no es un número, redirige al error
 function leerId(array $origen): string
 {
     if (!isset($origen['id']) || !is_string($origen['id']) || !ctype_digit($origen['id'])) {
@@ -21,7 +19,6 @@ function leerId(array $origen): string
     return $origen['id'];
 }
 
-// Busca un libro por id. Si no existe o falla la base de datos, redirige al error
 function buscarLibro(string $id): array
 {
     try {
@@ -39,9 +36,6 @@ function buscarLibro(string $id): array
 
     return $libro;
 }
-
-// Lee y valida en el servidor los datos del formulario de libros (POST).
-// Devuelve un array listo para usar como parámetros de la consulta.
 function datosLibroDesdePost(): array
 {
     $campos = ['titulo', 'autor', 'isbn', 'fecha_publicacion', 'paginas', 'precio'];

@@ -8,7 +8,6 @@ try {
     $sentencia = conectar()->prepare('DELETE FROM libros WHERE id = :id');
     $sentencia->execute(['id' => $id]);
 
-    // rowCount() = filas borradas. Si es 0, ese id no existía
     if ($sentencia->rowCount() === 0) {
         redirigir('error.php?error=libro');
     }

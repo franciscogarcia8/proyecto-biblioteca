@@ -1,7 +1,6 @@
 <?php
 require __DIR__ . '/includes/funciones.php';
 
-// Valores iniciales del formulario (un libro vacío)
 $libro = [
     'titulo'            => '',
     'autor'             => '',

@@ -1,7 +1,6 @@
 <?php
 require __DIR__ . '/includes/funciones.php';
 
-// Un solo archivo para todos los éxitos: el mensaje depende de ?ok=...
 $mensajes = [
     'store'   => 'El libro se ha añadido correctamente.',
     'update'  => 'El libro se ha modificado correctamente.',

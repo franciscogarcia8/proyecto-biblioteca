@@ -2,7 +2,7 @@
 require __DIR__ . '/config/conexion.php';
 require __DIR__ . '/includes/funciones.php';
 
-// El formulario se rellena con los datos del libro
+
 $libro           = buscarLibro(leerId($_GET));
 $accion          = 'update.php';
 $textoBoton      = 'Guardar cambios';

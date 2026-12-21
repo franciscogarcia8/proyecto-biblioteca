@@ -1,7 +1,6 @@
 <?php
 require __DIR__ . '/includes/funciones.php';
 
-// Un solo archivo para todos los errores: el mensaje depende de ?error=...
 $mensajes = [
     'id'        => 'No ha llegado el id del libro o no es válido.',
     'libro'     => 'No existe ningún libro con ese id.',

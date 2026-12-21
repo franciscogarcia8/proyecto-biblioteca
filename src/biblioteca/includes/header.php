@@ -1,5 +1,4 @@
 <?php
-// Espera que la página defina antes $titulo y, opcionalmente, $claseContenedor
 $titulo          = $titulo ?? 'Biblioteca';
 $claseContenedor = $claseContenedor ?? '';
 ?>

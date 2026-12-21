@@ -1,5 +1,4 @@
 <?php
-// Lee una variable de entorno (la define compose.yml). Si falta, avisa con un error claro
 function variableEntorno(string $nombre): string
 {
     $valor = getenv($nombre);
@@ -9,10 +8,9 @@ function variableEntorno(string $nombre): string
     return $valor;
 }
 
-// Devuelve la conexión a la base de datos. Si no puede conectar, lanza una excepción
 function conectar(): PDO
 {
-    static $pdo = null; // se crea una sola vez y se reutiliza
+    static $pdo = null; 
     if ($pdo === null) {
         $host = variableEntorno('DB_HOST');
         $db   = variableEntorno('DB_NAME');

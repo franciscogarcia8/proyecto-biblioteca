@@ -1,7 +1,6 @@
 <?php
 require __DIR__ . '/config/conexion.php';
 
-// Datos de prueba (los ISBN son ficticios)
 $libros = [
     ['titulo' => 'Cien años de soledad',    'autor' => 'Gabriel García Márquez', 'isbn' => '9780000000011', 'fecha_publicacion' => '1967-05-30', 'paginas' => 471,  'precio' => 19.90],
     ['titulo' => '1984',                    'autor' => 'George Orwell',          'isbn' => '9780000000028', 'fecha_publicacion' => '1949-06-08', 'paginas' => 352,  'precio' => 12.50],
@@ -16,7 +15,6 @@ $libros = [
 try {
     $pdo = conectar();
 
-    // Para poder ejecutar el seeder varias veces sin duplicar datos
     $total = $pdo->query('SELECT COUNT(*) FROM libros')->fetchColumn();
     if ($total > 0) {
         echo "La tabla ya tiene $total libros. No se inserta nada.";
@@ -26,10 +24,8 @@ try {
     $sql = "INSERT INTO libros (titulo, autor, isbn, fecha_publicacion, paginas, precio)
             VALUES (:titulo, :autor, :isbn, :fecha_publicacion, :paginas, :precio)";
 
-    // Se prepara una vez y se ejecuta una vez por libro
     $sentencia = $pdo->prepare($sql);
 
-    // Transacción: o se insertan todos o ninguno
     $pdo->beginTransaction();
     foreach ($libros as $libro) {
         $sentencia->execute($libro);

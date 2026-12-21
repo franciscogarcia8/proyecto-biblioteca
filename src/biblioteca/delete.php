@@ -18,7 +18,6 @@ require __DIR__ . '/includes/header.php';
     <tr><th>ISBN</th>   <td><?= e($libro['isbn']) ?></td></tr>
 </table>
 
-<!-- El borrado se hace por POST, nunca por un enlace (GET) -->
 <form action="destroy.php" method="post">
     <input type="hidden" name="id" value="<?= (int)$libro['id'] ?>">
     <button class="btn btn--peligro btn--ancho" type="submit">Borrar libro</button>
